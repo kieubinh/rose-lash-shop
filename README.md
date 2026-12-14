@@ -46,7 +46,7 @@ The design-reference catalogue currently includes Lash cleanser (A$22), Soft las
 - Public indexing enabled in `index.html`: removed the former `noindex,nofollow` instruction. Homepage and category landing pages have unique titles/descriptions, self-referencing canonical URLs, Open Graph previews, and JSON-LD without invented business details.
 - The `/lashes/`, `/brows/`, and `/waxing/` landing pages render the 26 verified treatment-menu entries in static HTML. Keep their price/duration content in sync with `data/services.json` when changes occur.
 - `robots.txt` points to `sitemap.xml`; submit `https://rose-lash-shop.vercel.app/sitemap.xml` to Google Search Console once website ownership is verified.
-- All pages use `en-AU` and Australian dollars (AUD) based on the supplied price menu. **No unverified address, telephone, operating hours, reviews or Google Business Profile URL are included.** Add verified studio address/service area and contact information before pursuing location-specific local SEO or Google local business rich-result eligibility.
+- All pages use `en-AU` and Australian dollars (AUD) based on the supplied price menu. **No unverified address, operating hours, reviews or Google Business Profile URL are included.** The phone number and Instagram profile were confirmed by the owner in December 2026 (see "Contact details" below). Add verified studio address/service area and contact information before pursuing location-specific local SEO or Google local business rich-result eligibility.
 - The four Rose Edit catalogue items remain expressly **concept-only** and are not included in product/merchant structured data or the sitemap.
 - Add a genuine canonical custom domain later if available; update metadata, schema URLs, internal sitemap URLs and Search Console together, and permanently redirect the old host.
 - Run `python tests/test_seo.py` to check the SEO data, schema syntax, indexability, and service menu. Google indexing/placement and Core Web Vitals require checks from Google Search Console and PageSpeed Insights; SEO markup alone does not guarantee either.
@@ -101,3 +101,11 @@ Note: Vercel production readiness confirms deployment, not Google indexation, a 
 - `app.js` keeps its own copy of the 26 services for the booking form's treatment dropdown; keep it in sync with `data/services.json`.
 - `rose-store.js`, `rose-store.css`, `api/order.js` and `data/products.json` remain in the repo but are no longer loaded by the homepage. Restore the old section from git history if the shop returns.
 - Layout overrides for the simplified page are in `home-simple.css`, loaded last.
+
+## Contact details (December 2026)
+- Owner-confirmed: phone **0426 036 426** (`tel:+61426036426`) and Instagram [`@lashbyrose_sydney`](https://www.instagram.com/lashbyrose_sydney). Both are linked in the homepage footer and the footers of `/lashes/`, `/brows/` and `/waxing/`, and the homepage `BeautySalon` schema carries `telephone` and `sameAs`.
+- Still unverified and deliberately absent: street address, suburb, postcode, opening hours and reviews.
+
+## Printed DL flyer
+- `python3 scripts/build_flyer.py` builds `print/rose-flyer-dl.pdf` (99 × 210 mm, for viewing) and `print/rose-flyer-dl-bleed.pdf` (3 mm bleed, for the print shop) from `data/services.json`. Needs Google Chrome.
+- The gift offer text, phone and Instagram handle are constants at the top of the script. QR codes are made with `swift print/make_qr.swift <url> <out.png>`.

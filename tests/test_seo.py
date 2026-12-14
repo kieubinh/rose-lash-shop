@@ -39,7 +39,10 @@ for url_path, path in paths.items():
         }
         assert org["areaServed"]["name"] == "Sydney"
         assert "streetAddress" not in org["address"] and "postalCode" not in org["address"]
-        assert "telephone" not in org and "openingHours" not in org and "aggregateRating" not in org
+        # Phone and Instagram were confirmed by the owner (Dec 2026); hours and ratings are still unverified.
+        assert org["telephone"] == "+61426036426" and org["sameAs"] == ["https://www.instagram.com/lashbyrose_sydney"]
+        assert soup.select_one('footer a[href="tel:+61426036426"]') and soup.select_one('footer a[href="https://www.instagram.com/lashbyrose_sydney"]')
+        assert "openingHours" not in org and "aggregateRating" not in org
 
     assert not any(field in str(graphs) for field in ('fake address', 'fake reviews')), path
     if url_path != "/":
