@@ -103,13 +103,16 @@ test('sitemap and robots expose the four correct public URLs', () => {
   assert.doesNotMatch(robots, /Disallow: \//);
 });
 
-test('business schema uses only verified Sydney-level information and concept goods have no product offers', () => {
+test('business schema uses only verified information and concept goods have no product offers', () => {
   const org = structuredNodes(read('index.html')).find(x=>x['@type']==='BeautySalon');
   assert.ok(org);
   assert.equal(org.address.addressLocality, 'Sydney');
   assert.equal(org.address.addressRegion, 'NSW');
   assert.equal(org.address.addressCountry, 'AU');
-  for (const prop of ['telephone', 'openingHours', 'aggregateRating', 'review', 'priceRange']) {
+  // Phone and Instagram were confirmed by the owner (Dec 2026); everything else below is still unverified.
+  assert.equal(org.telephone, '+61426036426');
+  assert.deepEqual(org.sameAs, ['https://www.instagram.com/lashbyrose_sydney']);
+  for (const prop of ['openingHours', 'aggregateRating', 'review', 'priceRange']) {
     assert.ok(!(prop in org), 'Unverified organization property ' + prop);
   }
   assert.ok(!('streetAddress' in org.address));
